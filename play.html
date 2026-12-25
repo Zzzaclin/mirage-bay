@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>蜃湾 MIRAGE BAY</title></head>
+<body style="margin:0;background:#1b1420;color:#f7ecd2;font:18px sans-serif">
+<p id="m" style="padding:30vh 20px;text-align:center">正在连接……</p>
+<script>
+MBH=["https://gcore.jsdelivr.net/gh/Zzzaclin/mirage-bay@13ee92219b/","https://testingcf.jsdelivr.net/gh/Zzzaclin/mirage-bay@13ee92219b/","https://fastly.jsdelivr.net/gh/Zzzaclin/mirage-bay@13ee92219b/","https://cdn.jsdelivr.net/gh/Zzzaclin/mirage-bay@13ee92219b/","https://zzzaclin.github.io/mirage-bay/"];
+MBI=0;
+(function go(n){
+if(n>=MBH.length*2){m.textContent='线路都连不上，请切换 Wi-Fi 或流量后刷新';return}
+MBI=n%MBH.length;m.textContent='正在连接线路 '+(MBI+1)+'……';
+var s=document.createElement('script'),d=0,f=function(){if(!d&&!window.MBOK){d=1;clearTimeout(t);s.remove();go(n+1)}},t=setTimeout(f,12000);
+s.onload=function(){d=1;clearTimeout(t)};s.onerror=f;s.src=MBH[MBI]+'boot.js';document.head.append(s)})(0);
+</script></body></html>
