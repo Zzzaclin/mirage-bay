@@ -6,6 +6,7 @@
 <meta name="description" content="蜃湾 MIRAGE BAY：手机横屏可玩的复古像素风开放世界游戏。Blender 建模的海滨城市，可以步行、抢车、开车、被六星通缉、做六个主线任务，进店购物、改装枪械、买房租船、用手机接活和约会。左摇杆加右侧按键，也支持键鼠。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1b1420">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="蜃湾"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="menu">
@@ -49,6 +50,24 @@
 <div id="fade"></div>
 <div id="load">正在进城……</div>
 </div>
-<script src="js/three.min.js"></script><script src="js/assets.js"></script><script src="js/core.js"></script><script src="js/render.js"></script><script src="js/planck.min.js"></script><script src="js/actors.js"></script><script src="js/phys.js"></script><script src="js/arms.js"></script><script src="js/people.js"></script><script src="js/life.js"></script><script src="js/phone.js"></script><script src="js/game.js"></script><script src="js/audio.js"></script><script src="js/ui.js"></script><script src="js/main.js"></script>
+<script>
+(async()=>{
+const P=["p/98288934-0.bin", "p/98288934-1.bin", "p/98288934-2.bin", "p/98288934-3.bin", "p/98288934-4.bin", "p/98288934-5.bin", "p/98288934-6.bin", "p/98288934-7.bin", "p/98288934-8.bin", "p/98288934-9.bin", "p/98288934-10.bin"],F=["js/three.min.js", "js/assets.js", "js/core.js", "js/render.js", "js/planck.min.js", "js/actors.js", "js/phys.js", "js/arms.js", "js/people.js", "js/life.js", "js/phone.js", "js/game.js", "js/audio.js", "js/ui.js", "js/main.js"],B=4016646,L=document.getElementById('load'),W=ms=>new Promise(r=>setTimeout(r,ms));let got=0;
+const show=()=>L.textContent='正在进城……'+Math.min(99,got/B*100|0)+'%';
+// 一块一块下载：每块最多等 40 秒，失败自动重试；已下载的存进缓存，重开页面接着下
+const one=async u=>{let C=null;try{C=await caches.open('mb-parts');const h=await C.match(u);if(h){const b=await h.arrayBuffer();got+=b.byteLength;show();return b}}catch(e){}
+for(let n=0;;n++){const a=new AbortController(),t=setTimeout(()=>a.abort(),40000);try{const r=await fetch(u,{signal:a.signal});if(!r.ok)throw Error(r.status);const b=await r.arrayBuffer();clearTimeout(t);try{if(C)await C.put(u,new Response(b.slice(0)))}catch(e){}got+=b.byteLength;show();return b}catch(e){clearTimeout(t);if(n>=7)throw e;await W(800*(n+1))}}};
+const plain=async()=>{for(const f of F)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=f;s.async=false;s.onload=ok;s.onerror=no;document.body.append(s)})};
+try{
+if(location.protocol==='file:'||!('DecompressionStream' in window)){await plain()}else{
+const out=Array(P.length);let k=0;show();await Promise.all([0,1,2].map(async()=>{while(k<P.length){const i=k++;out[i]=await one(P[i])}}));
+const u=new Uint8Array(await new Response(new Blob(out).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),D=new TextDecoder();let a=0;
+for(let i=0;i<=u.length;i++)if(i===u.length||u[i]===0){const s=document.createElement('script');s.textContent=D.decode(u.subarray(a,i));document.body.append(s);a=i+1}
+try{const C=await caches.open('mb-parts');for(const q of await C.keys())if(!P.some(p=>q.url.endsWith(p)))C.delete(q)}catch(e){}}
+if(document.readyState!=='complete')await new Promise(r=>addEventListener('load',r,{once:true}));else dispatchEvent(new Event('load'));
+if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}catch(e){console.error(e);L.innerHTML='';const b=document.createElement('button');b.textContent='网络断了，点这里接着下载';b.style.cssText='padding:20px 28px;border:2px solid #f7ecd2';b.onclick=()=>location.reload();L.append(b)}
+})();
+</script>
 </body>
 </html>
