@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>蜃湾 MIRAGE BAY</title>
+<meta name="description" content="蜃湾 MIRAGE BAY：手机横屏可玩的复古像素风开放世界游戏。Blender 建模的海滨城市，可以步行、抢车、开车、被六星通缉、做六个主线任务，进店购物、改装枪械、买房租船、用手机接活和约会。左摇杆加右侧按键，也支持键鼠。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1b1420">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="menu">
+<div id="stage">
+<canvas id="cv"></canvas><div id="pad"></div>
+<div class="h" id="radar"><canvas id="mini" role="button" aria-label="打开地图"></canvas><div id="chpb"><div id="chp"></div></div></div>
+<button id="bpz" data-i="pz" aria-label="暂停"></button>
+<button id="bph" aria-label="手机"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 1h8v14H4zM5 3v8h6V3zM7 12v1h2v-1z"/></svg></button>
+<div class="h" id="speed"></div>
+<div class="h" id="stat"><span id="clock"></span><div id="gunbox" role="button" aria-label="武器轮盘"><canvas id="gic" width="44" height="16"></canvas><span id="ammo"></span></div><span id="money"></span><div class="bar" id="hpb"><i id="hp"></i></div><div class="bar" id="armb"><i id="arm"></i></div><div id="stars"><i data-i="star"></i><i data-i="star"></i><i data-i="star"></i><i data-i="star"></i><i data-i="star"></i><i data-i="star"></i></div></div>
+<div class="h" id="pops"></div>
+<div class="h" id="goal"><span id="goalt"></span><span id="goalc"></span></div><div class="h" id="tip"></div><div class="h" id="big"></div><div class="h" id="zone"></div><div class="h" id="bust">正在被逮捕，快跑</div><div class="h" id="khint"></div>
+<div id="ctl">
+<div id="base"><div id="nub"></div></div>
+<button class="b f" data-b="atk" data-i="fist" id="batk" style="--s:78;--x:22;--y:62" aria-label="攻击"></button>
+<button class="b f" data-b="run" data-i="run" style="--s:56;--x:110;--y:30" aria-label="冲刺"></button>
+<button class="b f" data-b="roll" data-i="roll" style="--s:56;--x:112;--y:98" aria-label="翻滚"></button>
+<button class="b ped c" data-b="gas" data-i="gas" style="--s:72;--x:20;--y:22" aria-label="油门"></button>
+<button class="b ped c" data-b="brk" data-i="brk" style="--s:58;--x:104;--y:22" aria-label="刹车倒车"></button>
+<button class="b c" data-b="hb" data-i="hb" style="--s:54;--x:106;--y:110" aria-label="手刹"></button>
+<button class="b c" data-b="atk2" data-i="gun" style="--s:50;--x:176;--y:30" aria-label="车内射击"></button>
+<button class="b c" data-b="horn" data-i="horn" style="--s:44;--x:178;--y:94" aria-label="喇叭"></button>
+<button class="b" data-b="enter" data-i="car" id="benter" style="--s:58;--x:30;--y:152" aria-label="上车下车"></button>
+<button class="b L c st" data-b="lt" data-i="lt" style="--s:74;--x:24;--y:30" aria-label="左转"></button>
+<button class="b L c st" data-b="rt" data-i="rt" style="--s:74;--x:116;--y:30" aria-label="右转"></button>
+</div>
+<button class="b f" data-b="det" data-i="hb" id="bdet" style="--s:52;--x:178;--y:62" aria-label="引爆"></button>
+<button id="actb"></button>
+<div class="h" id="sub"></div>
+<div id="ring"><canvas id="rface"></canvas><span id="rname"></span><button id="ryes">接听</button><button id="rno">挂断</button></div>
+<div id="phone"><div id="phs"><span id="pht"></span><span id="phm"></span></div><div id="phc" class="scroll"></div><button id="phb">返回</button></div>
+<div id="wheel"><div id="wring"></div><div id="wmid"><b id="wname"></b><small id="wnote"></small><button id="wrl">换弹</button></div></div>
+<div id="menu"><div><h1>蜃湾</h1><p>一座像素海滨城市。车能抢，路随你走，警察记性不太好。</p></div>
+<div><div id="who"><button data-h="0">阿凯</button><button data-h="1">露米</button></div><div class="row"><button class="go" id="bgo">进城</button><button class="alt" id="bhelp">操作说明</button><button class="alt" id="bopt">设置</button></div></div></div>
+<section class="pn" id="pause"><header><h2>设置</h2><button class="x">返回</button></header><div class="grid"><button data-o="snd">音效 <b></b></button><button data-o="mus">车载电台 <b></b></button><button data-o="asst">省心驾驶 <b></b></button><button data-o="steer">开车转向 <b></b></button><button data-o="res">像素粗细 <b></b></button><button data-o="tod">时间 <b></b></button><button data-o="shadow">阴影 <b></b></button><button id="b2help">操作说明</button><button id="breset">重新开始</button></div></section>
+<section class="pn" id="map"><header><h2>蜃湾市</h2><button class="x">返回</button></header><div id="mapw"><canvas id="bigmap"></canvas><ul><li><i style="background:#5fe07a">家</i>安全屋，存档</li><li><i style="background:#f3efe2">枪</i>枪店</li><li><i style="background:#36e6ff">漆</i>喷漆，消通缉</li><li><i style="background:#ff6f7a">医</i>医院</li><li><i style="background:#6f9fff">警</i>警局</li><li><i style="background:#ffd36a">轮</i>摩天轮</li><li>点地图设导航</li></ul></div></section>
+<section class="pn" id="list"><header><h2 id="ltitle"></h2><button class="x" id="lx">离开</button></header><p id="lnote"></p><div id="lbody"><div id="lhead"></div><div class="scroll" id="lscroll"><div class="grid" id="litems"></div></div></div></section>
+<section class="pn" id="talk"><div id="tbox"><canvas id="tface"></canvas><div id="tmain"><p><b id="tname"></b><small id="tjob"></small></p><p id="tline"></p><div id="topt"></div></div></div></section>
+<section class="pn" id="game"><h2 id="gtitle"></h2><p id="gcount"></p><div id="gtrack"><i id="gzone"></i><i id="gneed"></i></div><button id="gtap">发力</button></section>
+<section class="pn" id="help"><header><h2>操作说明</h2><button class="x">返回</button></header><div class="scroll"><dl><dt>左侧摇杆</dt><dd>走路；开车时推向哪就开向哪，松手就停</dd><dt>路口转弯</dt><dd>提前推向要去的方向，车会自己减速拐进去</dd><dt>倒车</dt><dd>停下后往车尾方向推，或按刹车</dd><dt>油门</dt><dd>不用一直按，按住是全速</dd><dt>手刹</dt><dd>按住甩尾漂移</dd><dt>键盘 WASD</dt><dd>移动或驾驶</dd><dt>拳头键</dt><dd>攻击，自动瞄准最近的敌人</dd><dt>鼠标</dt><dd>瞄准，左键攻击，右键拖动转镜头</dd><dt>跑步键</dt><dd>点一下切换冲刺</dd><dt>Shift，空格</dt><dd>冲刺；翻滚或手刹</dd><dt>汽车键</dt><dd>上车、抢车、下车</dd><dt>E，Q，M，P</dt><dd>上下车和进店，按住开轮盘，地图，手机</dd><dt>R，G</dt><dd>换弹，引爆</dd><dt>右侧空白处</dt><dd>左右滑动转镜头，双击回正</dd><dt>右上武器框</dt><dd>按住滑动选武器，或点开轮盘再点</dd><dt>手机图标</dt><dd>电话、接活、恋爱、买房、租船、叫车</dd><dt>粉色按钮</dt><dd>进店、说话、登船，靠近时出现</dd><dt>C4</dt><dd>放好后走远，按引爆</dd><dt>左上雷达</dt><dd>点开大地图，再点地图设导航</dd><dt>甩掉警察</dt><dd>离开视线一阵子，或去喷漆店</dd></dl></div></section>
+<div id="fade"></div>
+<div id="load">正在进城……</div>
+</div>
+<script src="js/three.min.js"></script><script src="js/assets.js"></script><script src="js/core.js"></script><script src="js/render.js"></script><script src="js/planck.min.js"></script><script src="js/actors.js"></script><script src="js/phys.js"></script><script src="js/arms.js"></script><script src="js/people.js"></script><script src="js/life.js"></script><script src="js/phone.js"></script><script src="js/game.js"></script><script src="js/audio.js"></script><script src="js/ui.js"></script><script src="js/main.js"></script>
+</body>
+</html>
